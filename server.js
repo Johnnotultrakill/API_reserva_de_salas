@@ -17,65 +17,37 @@ app.get('/', (req, res) =>{
     res.send("Reserva de Salas!")
 });
 
-app.get('/salas', (req, res) => {
-    db.all(
-        "Select* from salas",
-        [],
-        (erro, linhas) =>{
-            if (erro) {
-                return res.status(500).send("Erro ao consultar salas");
-            }
-            res.json(linhas);
-        } 
-    )
-});
 
-app.post('/reservas', autenticar, (req, res) => {
-    const { sala_id, inicio, fim } = req.body || {};
+app.post('/salas', autenticar, apenasAdmin, (req, res) => {
+    const { numero_sala, capacidade, recursos, tipo_sala } = req.body || {};
 
-    const salaId = Number(sala_id);
-    if (!Number.isInteger(salaId)) return res.status(400).send("sala_id inválido");
+    const numero = String(numero_sala || "").trim();
+    if (!numero) return res.status(400).send("Por favor insira o número da sala");
 
-    const dataInicio = new Date(inicio);
-    const dataFim = new Date(fim);
-    if (!inicio || !fim || isNaN(dataInicio) || isNaN(dataFim)) {
-        return res.status(400).send("Datas inválidas. Use o formato 2026-10-05T14:00:00");
+    const capacidadeNum = Number(capacidade);
+    if (!Number.isInteger(capacidadeNum) || capacidadeNum <= 0) {
+        return res.status(400).send("A capacidade deve ser um número inteiro maior que zero");
     }
-    if (dataInicio >= dataFim) return res.status(400).send("O início deve ser antes do fim");
-    if (dataInicio < new Date()) return res.status(400).send("Não é possível reservar no passado");
 
-    const inicioISO = dataInicio.toISOString();
-    const fimISO = dataFim.toISOString();
-
-    db.get("SELECT id, ativa FROM salas WHERE id = ?", [salaId], (erroSala, sala) => {
-        if (erroSala) return res.status(500).send("Erro ao consultar sala");
-        if (!sala) return res.status(404).send("Sala não encontrada");
-        if (sala.ativa !== 1) return res.status(409).send("Sala indisponível");
-
-        db.get(
-            "SELECT id FROM reservas WHERE sala_id = ? AND inicio < ? AND fim > ?",
-            [salaId, fimISO, inicioISO],
-            (erroConflito, conflito) => {
-                if (erroConflito) return res.status(500).send("Erro ao verificar horário");
-                if (conflito) return res.status(409).send("Esse horário já está reservado. Escolha outro.");
-
-                db.run(
-                    "INSERT INTO reservas (sala_id, usuario_id, inicio, fim) VALUES (?, ?, ?, ?)",
-                    [salaId, req.usuario.id, inicioISO, fimISO],
-                    function (erro) {
-                        if (erro) return res.status(500).send("Erro ao criar reserva");
-                        res.status(201).json({
-                            id: this.lastID,
-                            sala_id: salaId,
-                            usuario_id: req.usuario.id,
-                            inicio: inicioISO,
-                            fim: fimISO
-                        });
-                    }
-                );
+    db.run(
+        "INSERT INTO salas (numero_sala, capacidade, recursos, tipo_sala) VALUES (?, ?, ?, ?)",
+        [numero, capacidadeNum, recursos, tipo_sala],
+        function (erro) {
+            if (erro) {
+                if (erro.message.includes("UNIQUE")) {
+                    return res.status(409).send("Já existe uma sala com esse número");
+                }
+                return res.status(500).send("Erro ao cadastrar sala");
             }
-        );
-    });
+            res.status(201).json({
+                id: this.lastID,
+                numero_sala: numero,
+                capacidade: capacidadeNum,
+                recursos,
+                tipo_sala
+            });
+        }
+    );
 });
 app.get('/salas/:id', (req, res)=>{
     const id = Number(req.params.id);
