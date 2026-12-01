@@ -1,6 +1,8 @@
 require('dotenv').config();
+//Lê o .env e coloca o JWT_SECRET em process.env
 
 const express = require('express');
+//Faz com que o express consiga ler JSON 
 const db = require('./banco');
 const { autenticar, apenasAdmin } = require('./middleware/auth');
 
@@ -11,6 +13,7 @@ app.use(express.json());
 app.use(express.static('public'));
 
 app.use('/auth', require('./routes/auth'));
+//Encaixa o router com o prefixo /auth: /registro vira /auth/registro e /login vira /auth/login.
 
 // ---------- SALAS ----------
 
@@ -134,7 +137,7 @@ app.post('/reservas', autenticar, (req, res) => {
         return res.status(400).send("Datas inválidas. Use o formato 2026-10-05T14:00:00");
     }
     if (dataInicio >= dataFim) return res.status(400).send("O início deve ser antes do fim");
-    if (dataInicio < new Date()) return res.status(400).send("Não é possível reservar no passado");
+    if (dataInicio < new Date()) return res.status(400).send("Não é possível Reservar em uma data que já passou");
 
     const inicioISO = dataInicio.toISOString();
     const fimISO = dataFim.toISOString();
