@@ -4,7 +4,7 @@
 
 Sistema web para reservar salas de uma escola. Usuários criam conta, fazem login e reservam salas em horários livres; administradores cadastram e gerenciam as salas. O projeto é dividido em uma **API REST** (Node.js + Express + SQLite) e um **front-end** em React.
 
-<!-- Adicione aqui um print da tela: ![Tela principal](docs/tela.png) -->
+![alt text](image.png)
 
 ## Funcionalidades
 
@@ -173,4 +173,4 @@ Content-Type: application/json
 
 ## Autor
 
-**[Seu nome]** · [LinkedIn](https://www.linkedin.com/) · [GitHub](https://github.com/)
+**[João Gabriel]** · [LinkedIn](https://www.linkedin.com/) · [GitHub](https://github.com/Johnnotultrakill)

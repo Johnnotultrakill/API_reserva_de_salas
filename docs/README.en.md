@@ -4,7 +4,7 @@
 
 A web app for booking rooms at a school. Users create an account, log in and book rooms in free time slots; administrators create and manage the rooms. The project is split into a **REST API** (Node.js + Express + SQLite) and a **React** front end.
 
-<!-- Add a screenshot here: ![Main screen](docs/screen.png) -->
+![alt text](image.png)
 
 ## Features
 
@@ -173,4 +173,4 @@ Content-Type: application/json
 
 ## Author
 
-**[Your name]** · [LinkedIn](https://www.linkedin.com/) · [GitHub](https://github.com/)
+**[João Gabriel]** · [LinkedIn](https://www.linkedin.com/) · [GitHub](https://github.com/Johnnotultrakill)
