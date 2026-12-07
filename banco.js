@@ -1,9 +1,12 @@
 const sqlite3 = require('sqlite3').verbose();
+//Traz o sqlite3 que conversa com o arquivo do banco. O verbose() ativa mensagens de erro mais detalhadas
 
 const db = new sqlite3.Database ('./salas.db', (erro) =>{
+    //Abre o arquivo salas.db se ele nã existir
     if(erro){
         console.error("Erro ao conectar ao banco", erro.message);
         process.exit(1) }
+        //Se não abriu Se não abriu (pasta sem permissão, por exemplo), mostra o motivo e encerra o programa com process.exit(1). O código 1 significa “terminou com erro” (0 seria sucesso). Faz sentido parar: sem banco, a API não funciona. Se abriu, só avisa no terminal.
     else{
         console.log("Banco conectado com sucesso");
     } 

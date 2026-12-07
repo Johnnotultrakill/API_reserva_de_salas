@@ -136,7 +136,7 @@ app.post('/reservas', autenticar, (req, res) => {
     if (!inicio || !fim || isNaN(dataInicio) || isNaN(dataFim)) {
         return res.status(400).send("Datas inválidas. Use o formato 2026-10-05T14:00:00");
     }
-    if (dataInicio >= dataFim) return res.status(400).send("O início deve ser antes do fim");
+    if (dataInicio >= dataFim) return res.status(400).send("A data inicial deve ser antes da final");
     if (dataInicio < new Date()) return res.status(400).send("Não é possível Reservar em uma data que já passou");
 
     const inicioISO = dataInicio.toISOString();

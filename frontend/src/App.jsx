@@ -1,10 +1,15 @@
 import { useState, useEffect } from 'react'
 import { api } from './api'
-import Login from './Login'
-import Salas from './Salas'
+import Login from './login'
+//De algum jeito, o código quebra se o arquivo login começar com letra maisúscula então, não mude
+import Salas from './salas'
+//mesma coisa o salas
 import Reservas from './Reservas'
+//Importa os arquivos do frontend
 
 function lerToken() {
+  //Cria uma função que lê o token e interpreta um token no armazenamento local
+  
   const token = localStorage.getItem('token')
   if (!token) return null
   try {

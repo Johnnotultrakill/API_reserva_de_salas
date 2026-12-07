@@ -9,7 +9,7 @@ export default function Reservas({ usuario, salas }) {
   const [reservas, setReservas] = useState([])
   const [mensagem, setMensagem] = useState('')
 
-  const salasAtivas = salas.filter((s) => s.ativa === 1)
+  const salasAtivas = salas.filter((s) => s.ativa !== 0)
   const salaEscolhida = salaId || (salasAtivas[0] ? String(salasAtivas[0].id) : '')
 
   async function carregar(dia) {
